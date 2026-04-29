@@ -11,6 +11,92 @@ Gain more practical experience by using this repository that contains a Python W
 1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
 1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
 
+## Getting Started
+
+### Prerequisites
+- Python 3.8 or higher
+- pip (Python package manager)
+- Git
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd mslearn-advanced-copilot
+   ```
+
+2. **Create and activate a virtual environment**
+   
+   On macOS and Linux:
+   ```bash
+   python -m venv venv
+   source venv/bin/activate
+   ```
+   
+   On Windows:
+   ```bash
+   python -m venv venv
+   venv\Scripts\activate
+   ```
+
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+### Running the Application
+
+1. **Start the development server**
+   ```bash
+   uvicorn main:app --reload
+   ```
+   The `--reload` flag enables automatic restart when code changes are detected.
+
+2. **Access the API documentation**
+   Open your browser and navigate to:
+   - **Swagger UI**: `http://localhost:8000/docs`
+   - **ReDoc**: `http://localhost:8000/redoc`
+
+### API Endpoints
+
+The Travel Weather API provides the following endpoints:
+
+- `GET /` - Redirects to the API documentation
+- `GET /countries` - List all available countries
+- `GET /countries/{country}/cities` - List all cities in a country
+- `GET /countries/{country}/{city}/{month}` - Get historical temperature data for a specific location and month
+
+### Running Tests
+
+To run the test suite using pytest:
+```bash
+pytest
+```
+
+For verbose output:
+```bash
+pytest -v
+```
+
+For quick test summary:
+```bash
+pytest -q
+```
+
+### Project Structure
+
+```
+├── main.py                 # FastAPI application and route definitions
+├── test_main.py           # Test cases for the API endpoints
+├── weather.json           # Historical weather data
+├── requirements.txt       # Python dependencies
+├── README.md              # This file
+├── .well-known/           # Well-known directory for OpenAPI schema
+├── static/                # Static files directory
+└── images/                # Documentation images
+```
+
 ## 💪🏽 Exercise
 The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
 
